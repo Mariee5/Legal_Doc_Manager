@@ -1,0 +1,36 @@
+{
+  "name": "legalhelp-user-service",
+  "version": "1.0.0",
+  "main": "index.js",
+    "scripts": {
+      "dev": "nodemon src/server.js",
+      "start": "node src/server.js",
+      "docker:build": "docker build -t legalhelp-user-service .",
+      "docker:run": "docker run -p 3001:3000 --env-file .env.docker legalhelp-user-service",
+      "docker:up": "docker-compose up --build -d",
+      "docker:down": "docker-compose down",
+      "docker:logs": "docker-compose logs -f user-service",
+      "docker:logs:all": "docker-compose logs -f",
+      "docker:restart": "docker-compose restart user-service",
+      "docker:clean": "docker-compose down -v && docker system prune -f"
+    },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.4.1",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.1.0",
+    "mongoose": "^8.17.1",
+    "morgan": "^1.10.1",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
